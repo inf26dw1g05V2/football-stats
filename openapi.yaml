@@ -1,0 +1,786 @@
+openapi: '3.0.3'
+info:
+  title: "Football Stats"
+  description: ""
+  contact:
+    name: "Grupo inf26dw1g05 - Fábio Santos A049326, Tiago Loureiro A050198, Iury Gomes A050087"
+    email: "A049326@umaia.pt"
+  version: "0.0.1"
+
+servers:
+  - url: "https://localhost:8080"
+    description: My Localhost
+    variables:
+      basePath:
+        default: /
+
+tags:
+  - name: "ClubsControler"
+  - name: "PlayersControler"
+  - name: "MatchesControler"
+  - name: "PlayerStatsControler"
+
+paths: 
+  "/clubs":
+    get:
+      tags: 
+        - ClubsControler
+      operationId: retriveClubs
+      summary: Obter todos os Clubes 
+      responses: 
+        "200":
+          description: Conjunto de Clubes de Futebol
+          content: 
+            application/json: 
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Clubs'
+    post:
+      tags: 
+        - ClubsControler
+      operationId: createClubs
+      summary: Criar o teu Clube
+      requestBody: 
+        content:
+          application/json: 
+            schema: 
+              $ref: '#/components/schemas/Clubs'
+      responses: 
+        "200":
+          description: Conseguiste criar um clube de Futebol !
+          content: 
+            application/json: 
+              schema: 
+                $ref: '#/components/schemas/Clubs'
+
+  "/clubs/{id}":
+    get:
+      tags: 
+        - ClubsControler
+      operationId: retrieveClubs
+      summary: Obter o Clube Pretendido 
+      parameters: 
+        - name: id 
+          in: path
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Obtem o clube com o id = 1 
+            two:
+              value: 2 
+              summary: Obtem o clube com o id = 2
+      responses: 
+        "200":
+          description: Aqui está o teu clube
+          content: 
+            application/json: 
+              schema: 
+                $ref: '#/components/schemas/Clubs'
+        "400":
+          description: Não consigo fazer esse pedido desculpa. Verifica o que podes ter de mal !
+        "404":
+          description: Não consegui encontrar o teu Clube, Desculpa !
+    put:
+      tags: 
+        - ClubsControler
+      operationId: updateClubs
+      summary: Dar update ao teu Clube
+      parameters: 
+        - name: id 
+          in: path
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Dá update ao clube com o id = 1 
+            two:
+              value: 2 
+              summary: Dá update ao clube com o id = 2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Clubs"
+            examples:
+              SchedulesExample01:
+                $ref: "#/components/examples/ClubeExemple01"
+              SchedulesExample02:
+                $ref: "#/components/examples/ClubeExemple02"
+      responses: 
+        "200":
+          description: Sucesso Consegui dar update ao teu clube !
+          content: 
+            application/json: 
+              schema:
+                description: Clube atualizado com sucesso 
+        "400":
+          description: Não consigo fazer esse pedido desculpa. Verifica o que podes ter de mal !
+        "404":
+          description: Não consegui encontrar o teu Clube, Desculpa !
+
+    delete:
+      tags:
+        - ClubsControler
+      operationId: deleteClubs
+      summary: Apagar o teu Clube
+      parameters:
+        - name: id 
+          in: path 
+          schema:
+            type: integer
+            format: int64
+            minimum: 1 
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Apaga o teu clube com o id = 1 
+            two:
+              value: 2 
+              summary: Apaga o teu clube com o id = 2
+      responses:
+        "204":
+          description: Não consigo fazer esse pedido desculpa. Verifica o que podes ter de mal !
+        "404":
+          description:  Não consegui encontrar o teu Clube, Desculpa !
+
+  "/players":
+    get:
+      tags: 
+        - PlayersControler
+      operationId: retrivePlayers
+      summary: Obter todos os teus jogadores
+      responses: 
+        "200":
+          description: Uma lista de todos os teus jogadores
+          content: 
+            application/json: 
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Players'
+    post:
+      tags: 
+        - PlayersControler
+      operationId: createPlayers
+      summary: Criar o teu jogador
+      requestBody: 
+        content:
+          application/json: 
+            schema: 
+              $ref: '#/components/schemas/Players'
+      responses: 
+        "200":
+          description: Conseguiste criar um Craque da Bola !
+          content: 
+            application/json: 
+              schema: 
+                $ref: '#/components/schemas/Players'
+
+  "/players/{id}":
+    get:
+      tags: 
+        - PlayersControler
+      operationId: retrievePlayers
+      summary: Obter o teu jogador pretendido
+      parameters: 
+        - name: id 
+          in: path
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Obtem o jogador com o id = 1
+            two:
+              value: 2 
+              summary: Obtem o jogador com o id = 2
+      responses: 
+        "200":
+          description: Aqui está o teu jogador 
+          content: 
+            application/json: 
+              schema: 
+                $ref: '#/components/schemas/Players'
+        "400":
+          description: Não consigo fazer esse pedido desculpa. Verifica o que podes ter de mal !
+        "404":
+          description: Não consegui encontrar o teu jogador, Desculpa !
+
+    put:
+      tags: 
+        - PlayersControler
+      operationId: updatePlayers
+      summary: Dar update ao teu jogador 
+      parameters: 
+        - name: id 
+          in: path
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Dar update ao teu jogador com o id = 1 
+            two:
+              value: 2 
+              summary: Dar update ao teu jogador com o id = 2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Players"
+            examples:
+              SchedulesExample01:
+                $ref: "#/components/examples/PlayersExemple01"
+              SchedulesExample02:
+                $ref: "#/components/examples/PlayersExemple02"
+      responses: 
+        "200":
+          description: Sucesso! Conseguiste dar update ao teu jogador 
+          content: 
+            application/json: 
+              schema:
+                description: Jogador com update feito !
+        "400":
+          description: Não consigo fazer esse pedido desculpa. Verifica o que podes ter de mal ! 
+        "404":
+          description: Não consegui encontrar o teu Jogador, Desculpa !
+
+    delete:
+      tags:
+        -   PlayersControler
+      operationId: deletePlayers
+      summary: Apagar o teu jogador 
+      parameters:
+        - name: id 
+          in: path 
+          schema:
+            type: integer
+            format: int64
+            minimum: 1 
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Apagar o teu jogador com o id = 1 
+            two:
+              value: 2 
+              summary: Apagar o teu jogador com o id = 2 
+      responses:
+        "204":
+          description: Sem conteudo 
+        "404":
+          description: Não encontro esse jogador 
+
+  "/matches":
+    get:
+      tags: 
+        - MatchesControler
+      operationId: retriveMatches
+      summary: Obter todas as partidas 
+      responses: 
+        "200":
+          description: Obter uma lista de todas as partidas 
+          content: 
+            application/json: 
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Matches'
+    post:
+      tags: 
+        - MatchesControler
+      operationId: createMatches
+      summary: Criar uma partida 
+      requestBody: 
+        content:
+          application/json: 
+            schema: 
+              $ref: '#/components/schemas/Matches'
+      responses: 
+        "200":
+          description: Conseguiste criar uma partida de Futebol !
+          content: 
+            application/json: 
+              schema: 
+                $ref: '#/components/schemas/Matches'
+
+  "/matches/{id}":
+    get:
+      tags: 
+        - MatchesControler
+      operationId: retrieveMatches
+      summary: Obter a partida pelo id 
+      parameters: 
+        - name: id 
+          in: path
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Obtem a partida com o id 1 
+            two:
+              value: 2 
+              summary: Obtem a partida com o id 2
+      responses: 
+        "200":
+          description: Aqui ten o tua partida 
+          content: 
+            application/json: 
+              schema: 
+                $ref: '#/components/schemas/Matches'
+        "400":
+          description: Não consigo fazer esse pedido desculpa. Verifica o que podes ter de mal !  
+        "404":
+          description: Não consegui encontrar a tua partida, Desculpa !
+    put:
+      tags: 
+        - MatchesControler
+      operationId: updateMatches
+      summary: Dar update a tua partida 
+      parameters: 
+        - name: id 
+          in: path
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Dar update a tua partida com o id = 1 
+            two:
+              value: 2 
+              summary: Dar update a tua partida com o id= 2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Matches"
+            examples:
+              SchedulesExample01:
+                $ref: "#/components/examples/MatchesExemple01"
+              SchedulesExample02:
+                $ref: "#/components/examples/MatchesExemple02"
+      responses: 
+        "200":
+          description: Sucesso! Consegui dar update a tua partida 
+          content: 
+            application/json: 
+              schema:
+                description: Partida Atualizada com sucesso 
+        "400":
+          description: Não consigo fazer esse pedido desculpa. Verifica o que podes ter de mal !  
+        "404":
+          description: Não consegui encontrar a tua partida, Desculpa !
+
+    delete:
+      tags:
+        - MatchesControler
+      operationId: deleteMatches
+      summary: Apagar partida 
+      parameters:
+        - name: id 
+          in: path 
+          schema:
+            type: integer
+            format: int64
+            minimum: 1 
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Apagar a partida com o id = 1 
+            two:
+              value: 2 
+              summary: Apagar a partida com o id = 2 
+      responses:
+        "204":
+          description: Sem conteudo
+        "404":
+          description: Nao encontrei a partida
+
+
+  "/playerstats":
+    get:
+      tags: 
+        - PlayerStatsControler
+      operationId: retrivePlayerStats
+      summary: Obter as estatisticas de todos os jogadores 
+      responses: 
+        "200":
+          description: Uma lista com todos as estatisticas de todos os jogadores 
+          content: 
+            application/json: 
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Player_Stats'
+    post:
+      tags: 
+        - PlayerStatsControler
+      operationId: createPlayerStats
+      summary: Criar as estatisticas do teu jogador 
+      requestBody: 
+        content:
+          application/json: 
+            schema: 
+              $ref: '#/components/schemas/Player_Stats'
+      responses: 
+        "200":
+          description: Estatisticas criadas
+          content: 
+            application/json: 
+              schema: 
+                $ref: '#/components/schemas/Player_Stats'
+  "/playerstats/{id}":
+    get:
+      tags: 
+        - PlayerStatsControler
+      operationId: retrievePlayerStats
+      summary: Obter as estatisticas do jogador 
+      parameters: 
+        - name: id 
+          in: path
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Obtem as estatistica do jogador com o id = 1 
+            two:
+              value: 2 
+              summary: Obtem as estatisticas do jogador com o id = 2 
+      responses: 
+        "200":
+          description: Aqui tem as estatisticas do teu jogador 
+          content: 
+            application/json: 
+              schema: 
+                $ref: '#/components/schemas/Player_Stats'
+        "400":
+          description: Não consigo fazer esse pedido desculpa. Verifica o que podes ter de mal !  
+        "404":
+          description: Não consegui encontrar as estatisticas do teu jogador , Desculpa !
+
+    put:
+      tags: 
+        - PlayerStatsControler
+      operationId: updatePlayerStats
+      summary: Dar update as estatisticas do teu jogador 
+      parameters: 
+        - name: id 
+          in: path
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Dá update ao teu jogador com o id = 1 
+            two:
+              value: 2 
+              summary: Dá update ao teu jogador com o id = 2 
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Player_Stats'
+            examples:
+              SchedulesExample01:
+                $ref: "#/components/examples/Players_StatsExemple01"
+              SchedulesExample02:
+                $ref: "#/components/examples/Players_StatsExemple02"
+      responses: 
+        "200":
+          description: Sucesso consegui atualizar as estatisticas do teu jogador 
+          content: 
+            application/json: 
+              schema:
+                description: Statisticas atualizadas com sucesso 
+        "400":
+          description: Não consigo fazer esse pedido desculpa. Verifica o que podes ter de mal !  
+        "404":
+          description: Não consegui encontrar as estatisticas do teu jogador , Desculpa !
+
+    delete:
+      tags:
+        - PlayerStatsControler
+      operationId: deletePlayersStats
+      summary: Apagar as estatisticas do teu jogador 
+      parameters:
+        - name: id 
+          in: path 
+          schema:
+            type: integer
+            format: int64
+            minimum: 1 
+          required: true
+          examples:
+            one:
+              value: 1 
+              summary: Apagar as estatisticas do teu jogador com o id = 1 
+            two:
+              value: 2 
+              summary: Apagar as estatisticas do teu jogador com o id = 2 
+      responses:
+        "204":
+          description: Sem conteudo
+        "404":
+          description: Estatitstica não encontrada
+    
+
+components:
+  schemas:
+    Clubs:
+      title: Clubs
+      type: object
+      properties: 
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        acronym:
+          type: string
+          minLength: 3
+          maxLength: 3
+        city:
+          type: string
+        stadium:
+          type: string
+        founded_date:
+          type: string
+          format: date
+      required:
+        - acronym 
+        - name
+        - city
+        - stadium
+        - founded_date
+      additionalProperties: false
+    Players:
+      title: Player
+      type: object
+      properties: 
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        nick_name:
+          type: string
+        position:
+          type: integer
+          enum: [GK, CB, SW, RB, LB, RWB, LWB, CDM, CM, CAM, RM, LM, RW, LW, CF, ST]
+        shirt_number:
+          type: integer
+          maximum: 99
+          minimum: 1
+        nacionality:
+          type: string
+          maxLength: 3
+          minLength: 3
+        club_id:
+          type: integer
+        height_cm:
+          type: integer
+          minimum: 140
+          maximum: 230
+        weight_kg:
+          type: number
+          format: float
+          minimum: 40
+          maximum: 130
+      required: 
+        - name
+        - nick_name
+        - position
+        - shirt_number
+        - nacionality
+        - club_id
+        - height_cm
+        - weight_kg
+      additionalProperties: false
+    Matches:
+      title: Matches
+      type: object
+      properties: 
+        id:
+          type: integer
+          format: int64
+        home_club_id:
+          type: integer
+          format: int64
+        away_club_id:
+          type: integer
+          format: int64
+        match_date:
+          type: string
+          format: date-time 
+        stadium:
+          type: string
+        round:
+          type: integer
+        home_goals:
+          type: integer 
+          minimum: 0
+        away_goals:
+          type: integer
+          minimum: 0
+      required: 
+        - home_club_id
+        - away_club_id
+        - match_date
+        - stadium
+        - round 
+        - home_goals
+        - away_goals 
+      additionalProperties: false
+    Player_Stats:
+      title: Player Stats
+      type: object
+      properties: 
+        id:
+          type: integer 
+          format: int64
+        match_id:
+          type: integer
+        player_id:
+          type: integer
+        minutes_played:
+          type: integer 
+          maximum: 130
+          minimum: 0
+        goals:
+          type: integer 
+          minimum: 0
+        assists:
+          type: integer
+          minimum: 0
+        yellow_card:
+          type: integer 
+          minimum: 0 
+          maximum: 2
+        red_card:
+          type: integer 
+          minimum: 0
+          maximum: 1
+      required: 
+        - match_id
+        - player_id
+        - minutes_played
+        - goals
+        - assists
+        - yellow_card
+        - red_card
+      additionalProperties: false
+  examples:
+    ClubeExemple01:
+      value:
+        id: 1
+        name: Pé Descalço Club
+        acronym: PDC
+        city: Póvoa De Varzim
+        stadium: Fonte Nova Estádio
+        founded_date: 2000-01-10
+    ClubeExemple02:
+      value:
+        id: 2
+        name: Pé na Cova
+        acronym: PNC
+        city: Póvoa De Varzim
+        stadium: Fonte Velha Estádio
+        founded_date: 2000-13-9
+    PlayersExemple01:
+      value:
+        id: 1
+        name: Fábio Santos
+        nick_name: Brioso
+        height_cm: 180
+        weight_kg: 72.00
+        position: GK
+        shirt_number: 99
+        nacionality: PT
+        club_id: 1
+    PlayersExemple02:
+      value:
+        id: 2
+        name: Tiago Loureiro 
+        nick_name: Tiaguinho
+        height_cm: 160
+        weight_kg: 65.00
+        position: MC
+        shirt_number: 72
+        nacionality: PT
+        club_id: 4
+    MatchesExemple01:
+      value:
+        id: 1 
+        home_club_id: 1 
+        away_club_id: 2
+        match_date: 2026-12-2 12:30
+        stadium: Estádio do Mar
+        round: 3
+        home_goals: 2 
+        away_goals: 1
+    MatchesExemple02:
+      value:
+        id: 2 
+        home_club_id: 5
+        away_club_id: 3
+        match_date: 2026-12-5 12:30
+        stadium: Estádio da Luz
+        round: 3
+        home_goals: 3 
+        away_goals: 1
+    Players_StatsExemple01:
+      value:
+        id: 1 
+        match_id: 1
+        player_id: 1 
+        minutes_played: 90
+        goals: 2 
+        assists: 1
+        yellow_card: 1
+        red_card: 0
+    Players_StatsExemple02:
+      value:
+        id: 1 
+        match_id: 2
+        player_id: 2 
+        minutes_played: 2
+        goals: 0
+        assists: 0
+        yellow_card: 0
+        red_card: 1
