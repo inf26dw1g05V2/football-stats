@@ -1,0 +1,36 @@
+services:
+  db:
+    image: inf26dw1g05/football-db:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+    container_name: football_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Yamata10.
+      MYSQL_DATABASE: football_stats
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pYamata10."]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    image: inf26dw1g05/football-api:latest
+    build:
+      context: ./express-server
+      dockerfile: Dockerfile
+    container_name: football_node_api
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: Yamata10.
+      DB_NAME: football_stats
+    ports:
+      - "8080:8080"
